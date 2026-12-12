@@ -1,5 +1,7 @@
 # ggarrow (development version)
 
+* `geom_arrow_segment()` now skips segments whose start and end coincide (#23).
+
 # ggarrow 0.2.1
 
 This is a patch release anticipating changes in S7.

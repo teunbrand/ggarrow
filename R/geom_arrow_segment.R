@@ -173,8 +173,21 @@ GeomArrowSegment <- ggproto(
       name = "geom_arrow_segment"
     )
 
-    if (empty(data)) {
+    keep <- data$x != data$xend | data$y != data$yend
+    if (!any(keep)) {
       return(zeroGrob())
+    }
+
+    if (!all(keep)) {
+      # Keep per-segment ornaments aligned with the rows that remain.
+      arrow <- lapply(arrow, function(ornament) {
+        if ((is.list(ornament) || is.character(ornament)) &&
+            is.null(dim(ornament)) && length(ornament) == length(keep)) {
+          ornament <- ornament[keep]
+        }
+        ornament
+      })
+      data <- data[keep, , drop = FALSE]
     }
 
     data$group <- seq_len(nrow(data))
